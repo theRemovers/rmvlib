@@ -176,6 +176,7 @@ gpu_display_driver:
 	load	(r15+DISPLAY_LOG/4),r1 ; logical list
 	load	(r15+DISPLAY_PHYS/4),r14 ; physical list
 	store	r1,(r15+DISPLAY_PHYS/4)	; logical becomes physical
+	or	r14,r14
 	store	r14,(r15+DISPLAY_LOG/4)	; physical becomes logical
 	shrq	#3,r1		; physical list address in phrases
 	load	(r15+(DISPLAY_LIST_OB4+4)/4),r2	; read BRANCH object
